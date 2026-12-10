@@ -13,6 +13,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - run: npm install --no-audit --no-fund
+      - name: Make sure Capacitor is installed
+        run: npm install --no-audit --no-fund @capacitor/core@6 @capacitor/android@6 @capacitor/cli@6
       - name: Download offline tracking models
         run: |
           mkdir -p models
@@ -20,7 +22,26 @@ jobs:
           curl -L -o models/face_landmarker.task $B/face_landmarker/face_landmarker/float16/1/face_landmarker.task
           curl -L -o models/pose_landmarker_lite.task $B/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
           curl -L -o models/pose_landmarker_full.task $B/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task
-      - run: npm run prepare:www
+      - name: Create Capacitor config
+        run: |
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "com.minecraftvtuber.app",
+            "appName": "Minecraft VTuber",
+            "webDir": "www",
+            "server": { "androidScheme": "https" }
+          }
+          JSON
+      - name: Prepare www folder
+        run: |
+          rm -rf www && mkdir -p www/node_modules/three/examples/jsm/controls www/node_modules/@mediapipe
+          cp index.html www/
+          cp -r src assets models www/
+          cp -r node_modules/three/build www/node_modules/three/build
+          cp node_modules/three/examples/jsm/controls/OrbitControls.js www/node_modules/three/examples/jsm/controls/
+          cp -r node_modules/lil-gui www/node_modules/lil-gui
+          cp -r node_modules/@mediapipe/tasks-vision www/node_modules/@mediapipe/tasks-vision
+          ls www
       - run: npx cap add android
       - name: Add camera and microphone permissions
         run: |
@@ -34,3 +55,4 @@ jobs:
         with:
           name: minecraft-vtuber-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          
