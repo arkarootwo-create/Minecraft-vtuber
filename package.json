@@ -1,0 +1,24 @@
+{
+  "name": "minecraft-vtuber",
+  "version": "1.0.0",
+  "description": "Webcam face tracking for a 3D Minecraft skin VTuber model",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "prepare:www": "node scripts/prepare-www.js",
+    "android:sync": "npm run prepare:www && npx cap sync android"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.2.3",
+    "lil-gui": "^0.21.0",
+    "three": "^0.187.0",
+    "ws": "^8.23.1",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/android": "^6.2.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

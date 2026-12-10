@@ -1,0 +1,7 @@
+{
+  "appId": "com.minecraftvtuber.app",
+  "appName": "Minecraft VTuber",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}
